@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nic1erging.github.io/indexzh-aiyouxi-com-cn/sitemap.xml

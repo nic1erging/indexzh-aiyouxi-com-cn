@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 - 轻量导航介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf6f0;
+      font-family: 'Georgia', 'Times New Roman', '宋体', serif;
+      color: #2e2b27;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+
+    .page-wrapper {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.8rem 0 3.5rem;
+    }
+
+    /* 顶部导航 */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid #d9cfc0;
+      margin-bottom: 3rem;
+    }
+
+    .site-name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #4d3e32;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 1rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #5f5347;
+      border-bottom: 1px dotted transparent;
+      transition: border-color 0.2s;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #9c8b7a;
+    }
+
+    /* hero 区域 */
+    .hero {
+      margin-bottom: 2.8rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: #3f352c;
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #4f453c;
+      max-width: 700px;
+    }
+
+    /* 核心介绍 */
+    .intro-block {
+      background: #f1ebe3;
+      padding: 1.8rem 2rem;
+      border-left: 4px solid #b7a692;
+      margin-bottom: 2.8rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .intro-block p {
+      margin-bottom: 0.8rem;
+    }
+
+    .intro-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .intro-block a {
+      color: #6d5c4b;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .intro-block a:hover {
+      color: #3f352c;
+    }
+
+    /* 三个场景模块 */
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .scene-card {
+      background: #ffffff;
+      border: 1px solid #e5dbd0;
+      border-radius: 8px;
+      padding: 1.6rem 1.4rem 1.8rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .scene-card:hover {
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .scene-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #4d3e32;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.5px;
+    }
+
+    .scene-card p {
+      font-size: 0.95rem;
+      color: #5c5146;
+    }
+
+    /* 引用 / 提示框 */
+    .notice-box {
+      background: #ede7de;
+      border-left: 4px solid #cbb59e;
+      padding: 1.4rem 1.8rem;
+      margin-bottom: 2.5rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.98rem;
+      color: #3f352c;
+    }
+
+    .notice-box strong {
+      font-weight: 600;
+    }
+
+    /* FAQ 摘要 */
+    .faq-summary {
+      margin-bottom: 2rem;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+    }
+
+    .faq-item .q {
+      font-weight: 600;
+      color: #4d3e32;
+      margin-bottom: 0.1rem;
+    }
+
+    .faq-item .a {
+      color: #5c5146;
+      padding-left: 0.3rem;
+    }
+
+    .faq-item .a a {
+      color: #6d5c4b;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .faq-item .a a:hover {
+      color: #3f352c;
+    }
+
+    /* 底部 */
+    .footer-note {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #d9cfc0;
+      font-size: 0.9rem;
+      color: #7a6d60;
+      text-align: center;
+    }
+
+    /* 响应式 */
+    @media (max-width: 700px) {
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+        margin-bottom: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .scenes-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .intro-block {
+        padding: 1.4rem 1.2rem;
+      }
+
+      .notice-box {
+        padding: 1.2rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0 1rem;
+      }
+
+      .page-wrapper {
+        padding: 1.8rem 0 2.5rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+      <span class="site-name">爱游戏·索引</span>
+      <div class="nav-links">
+        <a href="#intro">简介</a>
+        <a href="#scenes">场景</a>
+        <a href="#faq">常见说明</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>快速辨识网站用途</h1>
+      <p>当你第一次打开一个站点，最直接的需求是弄清楚它提供什么、是否值得停留。这个页面正是从实用角度出发，为你梳理 <a href="https://indexzh-aiyouxi.com.cn" style="color:#6d5c4b;text-decoration:underline;text-underline-offset:3px;">爱游戏</a> 的核心定位与使用场景。</p>
+    </div>
+
+    <!-- 核心介绍 -->
+    <div class="intro-block" id="intro">
+      <p><strong>爱游戏</strong> 并不是一个游戏客户端或下载站，而是一个围绕游戏内容展开的信息索引平台。它聚合了多款游戏的背景资料、版本动态以及社区常见话题，帮助玩家在查找信息时节省逐页搜索的时间。</p>
+      <p>你可以把它理解成一份游戏资料的“目录页”——从经典老作到近期热门，许多游戏的简要档案都能在这里找到入口。如果你想快速了解某款游戏的大致面貌、更新要点或玩家讨论焦点，<a href="https://indexzh-aiyouxi.com.cn">爱游戏</a> 可以作为一个起点。</p>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid" id="scenes">
+      <div class="scene-card">
+        <h3>回顾游戏历程</h3>
+        <p>有时你会突然想起一款多年前玩过的作品，但记不清它的开发商或续作信息。通过爱游戏的索引条目，你能在几分钟内重新梳理它的发展脉络，而不需要翻阅大量零散帖子。</p>
+      </div>
+      <div class="scene-card">
+        <h3>比较版本差异</h3>
+        <p>同一款游戏在不同平台或不同时期往往有多个版本。爱游戏会归纳各版本的核心变化——比如画面调整、数值修正或新增模式——让你在决定入坑前心里有数。</p>
+      </div>
+      <div class="scene-card">
+        <h3>了解社区共识</h3>
+        <p>每个游戏都有自己的玩家社群，但新玩家往往不知道哪些讨论有价值。爱游戏整理了常见的玩家疑问与经验总结，相当于一份经过筛选的“问答摘要”，省去你翻楼的功夫。</p>
+      </div>
+    </div>
+
+    <!-- 提示框 -->
+    <div class="notice-box">
+      <strong>一点建议：</strong> 如果你正计划查找某款游戏的简明档案或版本沿革，不妨先到 <a href="https://indexzh-aiyouxi.com.cn" style="color:#6d5c4b;text-decoration:underline;text-underline-offset:2px;">爱游戏</a> 的索引页里检索一下。它可能没有每款游戏的深度攻略，但能帮你快速定位到你需要进一步了解的方向。
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary" id="faq">
+      <div class="faq-item">
+        <div class="q">— 爱游戏包含所有游戏吗？</div>
+        <div class="a">它聚焦于有一定社区讨论度的作品，并非全覆盖。如果你要找的是极冷门或刚发布的新游，可能需要结合其他渠道。</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">— 信息更新频率如何？</div>
+        <div class="a">主要版本和重大更新会及时收录，日常小补丁不一定实时反映。建议将 <a href="https://indexzh-aiyouxi.com.cn">爱游戏</a> 用作参考起点，再做进一步核实。</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">— 页面上的链接都安全吗？</div>
+        <div class="a">索引中出现的链接均指向游戏相关讨论或官方渠道，不包含广告或诱导内容，你可以放心浏览。</div>
+      </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+      基于信息整理习惯 · 内容仅供索引参考
+    </div>
+  </div>
+</body>
+</html>
