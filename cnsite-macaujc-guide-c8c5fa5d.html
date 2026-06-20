@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资料索引 · 澳门六合彩信息整理</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #faf7f2;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', 'Helvetica Neue', sans-serif;
+            color: #2e2b27;
+            line-height: 1.65;
+            padding: 1.5rem 1rem;
+        }
+
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            background: #fffcf8;
+            border-radius: 28px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+            padding: 2rem 2rem 3rem;
+        }
+
+        /* 顶部导航 */
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ede6db;
+            padding-bottom: 1rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .nav-brand {
+            font-weight: 550;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            color: #443f3a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            color: #5f554b;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #b8a48b;
+        }
+
+        /* hero 区域 */
+        .hero {
+            margin: 1rem 0 2.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #3a322c;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .sub {
+            font-size: 1.05rem;
+            color: #6b6158;
+            max-width: 700px;
+            border-left: 4px solid #d9cdbe;
+            padding-left: 1.2rem;
+            margin-top: 0.3rem;
+        }
+
+        /* 核心介绍卡片 */
+        .intro-card {
+            background: #f4eee7;
+            padding: 1.6rem 1.8rem;
+            border-radius: 20px;
+            margin-bottom: 2.8rem;
+        }
+
+        .intro-card p {
+            margin-bottom: 0.75rem;
+        }
+
+        .intro-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-card strong {
+            color: #4d423b;
+            font-weight: 550;
+        }
+
+        .inline-link {
+            color: #7f6b59;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #cbb7a3;
+            font-weight: 460;
+        }
+
+        .inline-link:hover {
+            color: #4a3f37;
+            text-decoration-color: #7f6b59;
+        }
+
+        /* 三个场景模块 (差异化卡片) */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.6rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .scene-item {
+            background: #ffffff;
+            border: 1px solid #e5ddd4;
+            border-radius: 20px;
+            padding: 1.4rem 1.2rem 1.6rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s, transform 0.1s;
+        }
+
+        .scene-item:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+            transform: translateY(-2px);
+        }
+
+        .scene-item .num {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #9b8b7b;
+            background: #ede6db;
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            margin-bottom: 0.7rem;
+            letter-spacing: 0.3px;
+        }
+
+        .scene-item h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: #3c3530;
+        }
+
+        .scene-item p {
+            font-size: 0.95rem;
+            color: #55504a;
+        }
+
+        /* 提示框 / 引用块 (常见说明) */
+        .faq-box {
+            background: #f6f1eb;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin-top: 0.2rem;
+            margin-bottom: 2.6rem;
+        }
+
+        .faq-box h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #3f3731;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid #ddd3c8;
+            padding-bottom: 0.5rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            padding-left: 0.2rem;
+        }
+
+        .faq-item .q {
+            font-weight: 520;
+            color: #4f453e;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .faq-item .a {
+            color: #615a53;
+            font-size: 0.95rem;
+            border-left: 2px solid #d6caba;
+            padding-left: 1rem;
+            margin-left: 0.3rem;
+        }
+
+        /* 底部 */
+        .footer-note {
+            border-top: 1px solid #e7dfd6;
+            padding-top: 1.6rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #7a7169;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-note a {
+            color: #7f6b59;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 780px) {
+            .container {
+                padding: 1.6rem 1.2rem 2.2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .scenes-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                margin-top: 0.3rem;
+            }
+
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .scenes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-box {
+                padding: 1.4rem 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .intro-card {
+                padding: 1.2rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 顶部导航 -->
+    <nav class="nav">
+        <span class="nav-brand">◈ 资料索引</span>
+        <div class="nav-links">
+            <a href="#">整理</a>
+            <a href="#">场景</a>
+            <a href="#">说明</a>
+        </div>
+    </nav>
+
+    <!-- hero -->
+    <div class="hero">
+        <h1>信息整理 · 澳门六合彩</h1>
+        <div class="sub">
+            从资料梳理与内容索引的角度，提供客观、结构化的参考信息。
+        </div>
+    </div>
+
+    <!-- 核心介绍 -->
+    <div class="intro-card">
+        <p>对于希望系统了解 <a href="https://cnsite--macaujc.com" class="inline-link">澳门六合彩</a> 相关资讯的人而言，一份清晰的信息框架往往比零散消息更具参考价值。本站以整理和归档为出发点，将常见内容按主题划分，方便使用者按需查阅。</p>
+        <p>这里不提供预测、推荐或引导，仅作为一个中立的资料汇集节点。所有内容均来自公开渠道，我们力求在呈现上保持克制与清晰。</p>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenes-grid">
+        <div class="scene-item">
+            <span class="num">场景 1</span>
+            <h3>历史数据查阅</h3>
+            <p>将过往开出的号码与统计周期进行归类，形成可回溯的表格与走势汇总。适合需要自行分析或核对记录的使用者。</p>
+        </div>
+        <div class="scene-item">
+            <span class="num">场景 2</span>
+            <h3>规则与玩法说明</h3>
+            <p>从基础玩法、特殊玩法到派彩方式，均以条目式整理。帮助新接触的人快速理解基本结构，避免信息混淆。</p>
+        </div>
+        <div class="scene-item">
+            <span class="num">场景 3</span>
+            <h3>术语与常见问题</h3>
+            <p>收集并解释圈内常用术语、缩写以及易混淆的概念。同时也梳理用户提问频率较高的若干问题，附简洁回答。</p>
+        </div>
+    </div>
+
+    <!-- 常见说明 · 引用块风格 (faq 摘要) -->
+    <div class="faq-box">
+        <h2>▍ 常见说明 · 摘要</h2>
+        <div class="faq-item">
+            <span class="q">Q：这个网站是官方渠道吗？</span>
+            <span class="a">不是。本站为独立信息整理页面，与任何博彩机构无关。所有引用均标注来源，仅供参考。</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">Q：资料更新频率如何？</span>
+            <span class="a">基础规则与术语板块保持长期稳定；历史数据类内容视公开信息情况不定期补充。</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">Q：是否有交流社群或讨论板块？</span>
+            <span class="a">目前没有。我们仅提供单向资料索引，不设互动区域。</span>
+        </div>
+        <div style="margin-top: 0.6rem; font-size: 0.92rem; color: #645c55; border-left: 2px solid #d4c8bb; padding-left: 1rem;">
+            💡 提示：若遇到页面变动或链接失效，可通过站内导航回首页。
+        </div>
+    </div>
+
+    <!-- 底部 + 必要链接 -->
+    <div class="footer-note">
+        <span>© 资料索引 · 内容持续梳理中</span>
+        <span>了解更多：<a href="https://cnsite--macaujc.com">澳门六合彩</a></span>
+    </div>
+</div>
+</body>
+</html>
